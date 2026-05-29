@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>🥒 Pickleball - Chia Đội & Xếp Sân</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <h1>
+            <span>🥒</span> Pickleball <span>🏓</span>
+        </h1>
+
+        <div class="toast" id="toast"></div>
+
+        <!-- Bước 1: Thêm người chơi -->
+        <div class="card player-section">
+            <h3 class="section-title">👥 Danh sách người chơi</h3>
+            <div class="input-group">
+                <input type="text" id="playerNameInput" placeholder="Nhập tên người chơi..." autocomplete="off">
+                <button id="addPlayerBtn" class="btn btn-add">➕ Thêm</button>
+            </div>
+            <div class="player-list" id="playerListContainer">
+                <p class="hint-empty">👥 Chưa có người chơi nào.</p>
+            </div>
+            <div class="player-actions">
+                <div class="action-buttons">
+                    <button id="clearAllBtn" class="btn btn-outline">🗑️ Xóa tất cả</button>
+                </div>
+                <small id="playerCountDisplay">0 người chơi</small>
+            </div>
+        </div>
+
+        <!-- Bước 2: Cấu hình sân -->
+        <div class="card court-config">
+            <h3 class="section-title">🏟️ Cấu hình sân</h3>
+            <div class="config-grid">
+                <div class="config-item">
+                    <label for="numCourts">🔢 Số sân</label>
+                    <input type="number" id="numCourts" value="2" min="1" max="10" step="1">
+                </div>
+                <div class="config-item">
+                    <label for="playersPerCourt">👤 Người/sân</label>
+                    <select id="playersPerCourt">
+                        <option value="2">2 người (đơn)</option>
+                        <option value="4" selected>4 người (đôi)</option>
+                    </select>
+                </div>
+            </div>
+            <button id="assignCourtsBtn" class="btn btn-primary btn-full">
+                🎾 Xếp sân & chia đội
+            </button>
+        </div>
+
+        <!-- Kết quả -->
+        <div class="result-section" id="courtResultSection">
+            <h2>🏟️ Sân đã xếp</h2>
+            <div id="courtsContainer" class="courts-grid"></div>
+
+            <div id="leftoverSection" class="leftover-section" style="display: none;">
+                <h3>⏳ Danh sách chờ lượt sau</h3>
+                <div id="leftoverList" class="leftover-list"></div>
+                <p class="leftover-note">💡 Những người này sẽ tự động được xếp vào lượt tiếp theo</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
